@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corazón Giratorio 3D</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0b0507;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        .heart-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            transform-style: preserve-3d;
+            animation: rotateHeart 12s infinite linear;
+        }
+
+        .text-element {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            color: #ff4d6d;
+            font-family: 'Arial', sans-serif;
+            font-size: 14px;
+            font-weight: bold;
+            white-space: nowrap;
+            transform-style: preserve-3d;
+            text-shadow: 0 0 8px rgba(255, 77, 109, 0.6);
+            backface-visibility: visible; 
+        }
+
+        @keyframes rotateHeart {
+            0% {
+                transform: rotateX(0deg) rotateY(0deg);
+            }
+            100% {
+                transform: rotateX(0deg) rotateY(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-container" id="heart"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var heartContainer = document.getElementById('heart');
+            if (!heartContainer) return;
+
+            var totalElements = 60; 
+            var textToDisplay = "I love you";
+
+            for (var i = 0; i < totalElements; i++) {
+                var t = (i / totalElements) * 2 * Math.PI;
+                
+                // Fórmulas matemáticas para la silueta del corazón
+                var x = 16 * Math.pow(Math.sin(t), 3) * 12;
+                var y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t)) * 12;
+                var z = Math.sin(t * 2) * 30; 
+
+                var span = document.createElement('span');
+                span.className = 'text-element';
+                span.innerText = textToDisplay;
+
+                // Cambiado a concatenación tradicional para evitar fallos con comillas invertidas en el editor
+                span.style.transform = "translate3d(" + x + "px, " + y + "px, " + z + "px) translate(-50%, -50%) rotateY(" + (t * 30) + "deg)";
+
+                if (i % 2 === 0) {
+                    span.style.color = '#ff758f';
+                }
+
+                heartContainer.appendChild(span);
+            }
+        });
+    </script>
+</body>
+</html>
